@@ -363,6 +363,15 @@ const EX = [
  E("box_jump","Box jump","Legs","box",2,"3×3–5","b","P","imp kne","Swing the arms, jump and land softly on the box, then step down."),
  E("broad_jump","Broad jump & stick","Legs","",2,"3×3","b","P","imp kne","Jump forward as far as possible and freeze the landing for two seconds."),
  E("lat_bound","Lateral bound & stick","Legs","",2,"3×4/side","b","P","imp","Push off one leg sideways, land on the other and hold balance."),
+ E("approach_jump","Approach jump & reach","Legs","",2,"4×3","b","P","imp kne","Two or three quick steps, plant both feet, swing the arms and explode straight up reaching as high as you can. Land soft, reset fully."),
+ E("depth_drop","Depth drop & stick","Legs","box",1,"3×3","b","P","imp kne","Step off a low box (12–18 in) and absorb the landing quietly in an athletic stance. Teaches your legs to handle force before depth jumps."),
+ E("depth_jump","Depth jump","Legs","box",3,"3×3","b","P","imp kne","Step off a low box, touch the ground as briefly as possible and rebound straight up. Quality over height: stop when contacts get slow."),
+ E("tb_jump","Trap bar jump","Legs","tb",2,"4×3","w","P","imp kne","Light trap bar (20–30% of your deadlift), dip and jump as high as you can. Reset between reps."),
+ E("pogo","Ankle pogo hops","Legs","",1,"3×10","b","P E","imp","Stiff ankles, quick bounces off the balls of the feet, minimal knee bend. Builds the spring in your lower legs."),
+ E("sl_box","Single-leg box jump","Legs","box",2,"3×3/leg","b","P","imp kne","From one leg, jump onto a low-to-mid box and land on both feet softly. Step down."),
+ E("spanish_squat","Spanish squat hold","Legs","bands",1,"3×30–45 s","t","S","","Heavy band behind the knees anchored in front, sit back to a shin-vertical squat and hold. Tendon-friendly quad strength for jumpers."),
+ E("hang_clean","Hang power clean","Legs","bb",3,"4×3","w","P S","lbk","From mid-thigh, extend hips explosively, shrug and pull under to catch on the shoulders. Learn it light before loading."),
+ E("accel_sprint","10-yard acceleration sprint","Conditioning","",2,"5×1","b","P","imp","Lean forward, drive hard for 10 yards, walk back. Full rest; stop when speed drops."),
  E("calf_sl","Single-leg calf raise","Legs","",1,"3×12–15","b","E","","Full stretch at the bottom, three seconds down."),
  E("tib_raise","Tibialis raise","Legs","",1,"2×15–20","b","E M","","Back against a wall, heels forward, lift the toes up toward the shins."),
  // Glutes
@@ -443,7 +452,35 @@ const TEMPLATES = [
   X("bike_int",[[1,"16"],[1,"20"],[1,"18"]],0),X("walk",[[1,"8"],[1,"8"],[1,"8"]],0),X("couch",[[1,"45"],[1,"45"],[1,"45"]],0)]),
  T("recover","Active Recovery","recovery",[30,30,30],"Walk, roll and move. Earns XP, builds Mobility.",[
   X("walk",[[1,"30"],[1,"30"],[1,"30"]],0),X("foam_roll",[[1,"10"],[1,"10"],[1,"10"]],0),X("hip_9090",[[2,"8"],[2,"8"],[2,"8"]],0),X("open_book",[[2,"8"],[2,"8"],[2,"8"]],0)])];
+// Elevation track: jump & dunk focus with physique work. Jump days are spaced apart and impact work stays low-volume.
+TEMPLATES.push(
+ T("launch","Launch Day","training",[65,70,70],"Approach jumps and depth work, then heavy squats",[
+  X("ankle_rock",[[1,"10"],[1,"10"],[1,"10"]],0,1),X("glute_bridge",[[1,"12"],[1,"12"],[1,"12"]],0,1),X("pogo",[[2,"10"],[2,"12"],[2,"15"]],45,1),
+  X("approach_jump",[[4,"3"],[5,"3"],[6,"2"]],75),X("depth_drop",[[3,"3"],[0,""],[0,""]],60),X("depth_jump",[[0,""],[3,"3"],[4,"3"]],90),X("tb_jump",[[3,"4"],[4,"3"],[4,"3"]],90),
+  X("back_squat",[[3,"6"],[4,"5"],[5,"3"]],180),X("rdl",[[3,"8"],[3,"6"],[3,"6"]],120),X("pullup",[[3,"6–8"],[4,"6"],[4,"5"]],120),
+  X("spanish_squat",[[3,"30"],[3,"40"],[3,"45"]],60),X("tib_raise",[[2,"15"],[2,"20"],[3,"20"]],45)]),
+ T("physique","Physique Sculpt","training",[60,65,65],"Chest, shoulders, back and arms for the chiseled look. No impact.",[
+  X("band_disloc",[[1,"12"],[1,"12"],[1,"12"]],0,1),X("pushup",[[1,"10"],[1,"10"],[1,"10"]],0,1),
+  X("incline_db",[[3,"10–12"],[4,"8–10"],[4,"6–8"]],90),X("lat_pd",[[3,"10–12"],[4,"8–10"],[4,"8"]],90),
+  X("db_ohp",[[3,"10"],[3,"8–10"],[3,"6–8"]],90),X("row_cs",[[3,"10–12"],[3,"10"],[4,"8–10"]],90),
+  X("cable_lat",[[3,"15"],[4,"12–15"],[4,"12–15"]],45),X("dip",[[3,"8–12"],[3,"8–12"],[3,"6–10"]],90),
+  X("ez_curl",[[3,"12"],[3,"10"],[3,"8–10"]],60),X("pushdown",[[3,"12"],[3,"10"],[3,"8–10"]],60),X("hkr",[[3,"12"],[3,"12"],[3,"15"]],45)]),
+ T("elevation","Elevation Strength","training",[65,70,70],"Single-leg power, a sprint primer and a heavy pull for jumpers",[
+  X("wgs",[[1,"5"],[1,"5"],[1,"5"]],0,1),X("ankle_rock",[[1,"10"],[1,"10"],[1,"10"]],0,1),
+  X("accel_sprint",[[4,"1"],[5,"1"],[6,"1"]],90),X("sl_box",[[3,"3"],[3,"3"],[4,"3"]],60),X("lat_bound",[[3,"4"],[3,"4"],[4,"4"]],60),
+  X("hang_clean",[[3,"3"],[4,"3"],[5,"2"]],150),X("bss",[[3,"8"],[3,"6"],[4,"5"]],120),X("nordic",[[3,"4"],[3,"5"],[3,"6"]],90),
+  X("bench_bb",[[3,"8"],[4,"6"],[4,"5"]],150),X("row_1a",[[3,"10"],[3,"8"],[3,"8"]],60),X("calf_sl",[[3,"12"],[3,"15"],[3,"15"]],45)]),
+ T("sculpt","Sculpt & Core","training",[50,55,55],"Shoulders, arms and abs, plus lower-leg armor. No impact.",[
+  X("band_pull",[[1,"15"],[1,"15"],[1,"15"]],0,1),
+  X("chinup",[[3,"6–10"],[4,"6–10"],[4,"6–8"]],90),X("landmine_press",[[3,"10"],[3,"8"],[3,"8"]],60),
+  X("lat_raise",[[3,"15"],[4,"12–15"],[4,"12–15"]],45),X("rear_fly",[[3,"15"],[3,"15"],[3,"12–15"]],45),
+  X("hammer_curl",[[3,"12"],[3,"10"],[3,"10"]],60),X("oh_ext",[[3,"12"],[3,"10"],[3,"10"]],60),
+  X("ab_wheel",[[3,"8"],[3,"10"],[3,"12"]],60),X("side_plank",[[3,"30"],[3,"40"],[3,"45"]],30),
+  X("tib_raise",[[2,"15"],[2,"20"],[3,"20"]],45),X("calf_sl",[[3,"12"],[3,"15"],[3,"15"]],45)]));
 const ROTATION = ["power","armor","hybrid","speed","burn","engine"];
+const TRACKS = { hero: { n: "Hero Protocol", d: "Balanced athlete: strength, power, speed and muscle.", plan: ["power","armor","hybrid","speed","burn","engine"] },
+ elevation: { n: "Elevation", d: "Jump higher and dunk, with physique work for a chiseled look.", plan: ["launch","physique","elevation","sculpt","burn","engine"] } };
+const TRACK_TPL = { hero: ["power","armor","hybrid","speed","engine","burn","recover"], elevation: ["launch","physique","elevation","sculpt","engine","burn","recover"] };
 
 // Hero classes (specializations)
 const CLASSES = [
@@ -521,7 +558,16 @@ const ACH = [
  A("streak180","Half-Year Discipline","Hold a 180-day streak","mythic","flame",c=>c.streakBest>=180),
  A("pr100","Beyond Limits","Set 100 personal records","mythic","arrow",c=>c.prs>=100),
  A("lost25","Transformation","Weigh 25 lb under your starting weight","mythic","scale",c=>c.lost>=25),
- A("ev6","Legend of Every Front","Complete all 6 special operations","mythic","crown",c=>c.eventsDistinct>=6)];
+ A("ev6","Legend of Every Front","Complete all 7 special operations","mythic","crown",c=>c.eventsDistinct>=7),
+ A("jump1","Liftoff","Log your first jump test","common","arrow",c=>c.jumps>=1),
+ A("power300","Spring Loaded","Complete 300 power sets","rare","bolt",c=>c.psets>=300),
+ A("vgain2","Two Inches Higher","Gain 2 inches on your approach vertical","rare","arrow",c=>c.avGain>=2),
+ A("vgain4","Four Inches Higher","Gain 4 inches on your approach vertical","epic","arrow",c=>c.avGain>=4),
+ A("rim","Rim Touch","Touch 10 feet: reach plus approach vertical of 120 inches","epic","target",c=>c.touch>=120),
+ A("dunkh","Dunk Height","Reach 6 inches over the rim (126 inches)","legendary","target",c=>c.touch>=126),
+ A("av30","30-Inch Club","Hit a 30-inch approach vertical","legendary","bolt",c=>c.avMax>=30),
+ A("dunk","Throwdown","Log your first dunk","legendary","crown",c=>c.dunked>=1),
+ A("av36","Skywalker","Hit a 36-inch approach vertical","mythic","bolt",c=>c.avMax>=36)];
 
 // Missions. obj kinds: wo, any, recov, notes, prs, sets{tag?,eid?}, cond, cmin, steps, weigh, attr, weeksHit
 const DAILY = {
@@ -541,6 +587,7 @@ const MONTHLY = {
  m20:{n:"Twenty-session month",d:"Complete 20 workouts this month.",diff:"Elite",xp:1000,obj:{k:"wo",n:20}},
  mstr:{n:"Strength challenge",d:"Set 4 personal records on strength lifts.",diff:"Hard",xp:400,obj:{k:"prs",n:4,tag:"S"}},
  mcond:{n:"Conditioning challenge",d:"Complete 6 conditioning sessions.",diff:"Hard",xp:400,obj:{k:"cond",n:6}},
+ mjump:{n:"Jump check-in",d:"Log 2 jump tests this month to track your vertical.",diff:"Easy",xp:200,obj:{k:"jumps",n:2}},
  mcons:{n:"Consistency protocol",d:"Hit your weekly training target in 3 weeks of this month.",diff:"Hard",xp:500,obj:{k:"weeksHit",n:3}}};
 const EVENTS = [
  {id:"origin",n:"Origin Protocol",d:"Build the habit and set your baseline.",weeks:4,diff:"Standard",xp:600,col:"#38BDF8",
@@ -553,6 +600,8 @@ const EVENTS = [
   objs:[{t:"Complete 60 power sets",k:"sets",n:60,tag:"P"},{t:"Set 2 power records",k:"prs",n:2,tag:"P"},{t:"Complete 20 mobility sets",k:"sets",n:20,tag:"M"}]},
  {id:"total",n:"Total Athlete Challenge",d:"Raise all six attributes.",weeks:6,diff:"Elite",xp:1200,col:"#E0634A",
   objs:[{t:"Gain 2 levels in every attribute",k:"attrAll",n:2},{t:"Complete 18 workouts",k:"wo",n:18}]},
+ {id:"elev",n:"Elevation Protocol",d:"Eight weeks to add inches. Train the jump, test it, prove it.",weeks:8,diff:"Elite",xp:1500,col:"#38BDF8",
+  objs:[{t:"Complete 100 power sets",k:"sets",n:100,tag:"P"},{t:"Log 4 jump tests",k:"jumps",n:4},{t:"Gain 2 inches on your approach vertical",k:"avGain",n:2}]},
  {id:"ascent",n:"Final Ascent",d:"The 12-week finale. Prove the transformation.",weeks:12,diff:"Elite",xp:2500,col:"#F5B83D",
   objs:[{t:"Complete 36 workouts",k:"wo",n:36},{t:"Set 12 personal records",k:"prs",n:12},{t:"Log 6 weigh-ins",k:"weigh",n:6},{t:"Hit your weekly target 9 times",k:"weeksHit",n:9}]}];
 const NEMESES = [
@@ -560,7 +609,7 @@ const NEMESES = [
  {n:"The Plateau",t:"The Iron Wall",q:"Everyone stops here.",col:"#F59E0B",hs:.6},
  {n:"Dreadnought",t:"Lord of Doubt",q:"You will never belong in that body.",col:"#EF4444",hs:1.35}];
 
-G.HP_DATA = { EX, EXI, GROUPS, EQUIP, LIMITS, TEMPLATES, ROTATION, CLASSES, ATTRS, RANKS, CONFIG, ACH, DAILY, WEEKLY, MONTHLY, EVENTS, NEMESES };
+G.HP_DATA = { TRACKS, TRACK_TPL, EX, EXI, GROUPS, EQUIP, LIMITS, TEMPLATES, ROTATION, CLASSES, ATTRS, RANKS, CONFIG, ACH, DAILY, WEEKLY, MONTHLY, EVENTS, NEMESES };
 })(globalThis);
 
 /* ===== HERO PROTOCOL — progression engine (pure functions, no DOM) =====
@@ -626,7 +675,7 @@ function program(p, now) {
  return { week: w, cycle: Math.floor(wk / 12) + 1, phase, deload: w === 4 || w === 8, finale: w === 12,
   phaseStart: addDays(start, (Math.floor(wk / 12) * 12 + phase * 4) * 7), start };
 }
-function planFor(p) { const n = profileDays(p).length; return ["power", "armor", "hybrid", "speed", "burn", "engine"].slice(0, Math.max(3, n)); }
+function planFor(p) { const n = profileDays(p).length, T = D.TRACKS[p && p.track] || D.TRACKS.hero; return T.plan.slice(0, Math.max(3, n)); }
 function recommend(state, now) {
  const p = state.profile || {}, days = profileDays(p), wd = wday(now), prog = program(p, now);
  const slot = days.indexOf(wd), plan = planFor(p);
@@ -644,7 +693,7 @@ function dailyIds(p, t) {
  return r.rest ? ["d_recov", "d_steps"] : ["d_train", new Date(t).getDate() % 2 ? "d_sets" : "d_log"];
 }
 function weeklyIds(p) { return ["w3", profileDays(p).length >= 4 ? "w4" : "wsets", "wpr", "wattr"]; }
-function monthlyIds(p) { return ["m12", profileDays(p).length >= 5 ? "m20" : null, "mstr", "mcond", "mcons"].filter(Boolean); }
+function monthlyIds(p) { return ["m12", profileDays(p).length >= 5 ? "m20" : null, p && p.track === "elevation" ? "mjump" : "mstr", "mcond", "mcons"].filter(Boolean); }
 
 /* Summarise one saved workout. */
 function digest(w) {
@@ -684,14 +733,15 @@ function compute(state, now, opts) {
  for (const x of L.weights || []) if (x.t <= now) evs.push({ t: x.t, k: "weigh", v: +x.v });
  for (const [dk, x] of Object.entries(L.steps || {})) if (x.t <= now) evs.push({ t: x.t, k: "steps", dk, n: +x.n });
  for (const tp of L.tpls || []) if (tp.created <= now) evs.push({ t: tp.created, k: "tpl" });
+ for (const j of L.jumps || []) if (j.t <= now) evs.push({ t: j.t, k: "jump", j });
  for (const [id, e] of Object.entries(L.events || {})) if (e.start <= now) evs.push({ t: e.start, k: "evstart", id });
  evs.sort((a, b) => a.t - b.t);
 
  const R = { rewards: [], ids: new Set(), xp: 0, rankHist: [{ r: 0, t: created || (evs[0] && evs[0].t) || now }], ach: {}, prs: {}, best: {}, hist: {} };
  const c = { wo: 0, sets: 0, vol: 0, prs: 0, notes: 0, recov: 0, cond: 0, cmin: 0, tpl: 0, missions: 0, weigh: 0, streakBest: 0, explore: 0,
-  weekMax: 0, groupsWeek: 0, monthMax: 0, pullMax: 0, lost: 0, benchBW: 0, dlBW: 0, sqBW: 0, goalHit: 0, events: 0, eventsDistinct: 0 };
+  weekMax: 0, groupsWeek: 0, jumps: 0, avMax: 0, avGain: 0, touch: 0, dunked: 0, psets: 0, monthMax: 0, pullMax: 0, lost: 0, benchBW: 0, dlBW: 0, sqBW: 0, goalHit: 0, events: 0, eventsDistinct: 0 };
  const pts = { S: 0, E: 0, P: 0, M: 0, C: 0, K: 0 };
- const recs = [], weighs = [], attrSnaps = [{ t: 0, lv: lvls() }], active = new Set(), explored = new Set(), wkCount = {}, wkGroups = {}, moCount = {}, xpDay = {}, wkHit = new Set(), evDone = new Set();
+ const recs = [], weighs = [], jumps = [], attrSnaps = [{ t: 0, lv: lvls() }], active = new Set(), explored = new Set(), wkCount = {}, wkGroups = {}, moCount = {}, xpDay = {}, wkHit = new Set(), evDone = new Set();
  let bw = +p.startW || 0, minW = Infinity;
  function lvls() { const o = {}; for (const k in pts) o[k] = lvlOf(pts[k]); return o; }
  function gain(k, v) { pts[k] += v * (k === focus ? 1.15 : 1); }
@@ -730,6 +780,8 @@ function compute(state, now, opts) {
     const g = Object.keys(pts).map(k => s1.lv[k] - s0.lv[k]);
     return o.k === "attr" ? Math.max(...g) : Math.min(...g);
    }
+   case "jumps": return jumps.filter(x => inWin(x.t, a, b)).length;
+   case "avGain": { const before = jumps.filter(x => x.t < a && +x.av > 0), inn = jumps.filter(x => inWin(x.t, a, b) && +x.av > 0); if (!inn.length) return 0; const base = before.length ? +before[before.length - 1].av : +inn[0].av; return Math.max(0, Math.round((Math.max(...inn.map(x => +x.av)) - base) * 10) / 10); }
    case "weeksHit": { const tg = target(p), cnt = {}; for (const r of W) if (r.d.kind !== "recovery") { const k = weekKey(r.t); cnt[k] = (cnt[k] || 0) + 1; } return Object.values(cnt).filter(n => n >= tg).length; }
   }
   return 0;
@@ -764,6 +816,12 @@ function compute(state, now, opts) {
    if (+p.startW) c.lost = Math.max(c.lost, +p.startW - minW);
    if (+p.targetW && +p.startW && (+p.startW > +p.targetW ? ev.v <= +p.targetW : ev.v >= +p.targetW)) c.goalHit = 1;
   } else if (ev.k === "tpl") c.tpl++;
+  else if (ev.k === "jump") {
+   const j = ev.j; jumps.push({ t: ev.t, ...j }); c.jumps++;
+   if (+j.av > 0) { if (!c.avFirst) c.avFirst = +j.av; c.avMax = Math.max(c.avMax, +j.av); c.avGain = Math.max(c.avGain, Math.round((c.avMax - c.avFirst) * 10) / 10); }
+   if (+j.reach > 0 && +j.av > 0) c.touch = Math.max(c.touch, +j.reach + +j.av);
+   if (j.dunk) c.dunked = 1;
+  }
   else if (ev.k === "wo") {
    const w = ev.w, d = digest(w), rec = { t, w, d, prs: 0, prTags: {} };
    recs.push(rec);
@@ -781,7 +839,7 @@ function compute(state, now, opts) {
     gain("K", 2);
     const wk = weekKey(t); wkGroups[wk] = wkGroups[wk] || new Set(); d.groups.forEach(g => wkGroups[wk].add(g)); c.groupsWeek = Math.max(c.groupsWeek, wkGroups[wk].size);
    }
-   c.sets += d.sets; c.vol += d.vol; c.cmin += d.cmin;
+   c.sets += d.sets; c.vol += d.vol; c.cmin += d.cmin; c.psets += d.tagSets.P || 0;
    // per-set attributes and PRs
    for (const it of w.ex || []) {
     const ex = D.EXI[it.e]; if (!ex) continue; const tags = ex.tags.split(" ");
@@ -851,7 +909,7 @@ function compute(state, now, opts) {
   streak: streakAt(now, true), missions, events, custom, recs,
   week: { done: thisWeek, target: target(p) },
   program: pg, nemesis: { ...nem, i: pg.phase, max: nMax, hp: Math.max(0, nMax - nDone), done: nDone },
-  weighs
+  weighs, jumps
  };
 }
 G.HP_ENGINE = { compute, recommend, resolveTemplate, allowed, swapFor, program, digest, e1rm, lvlOf, dayKey, weekKey, monthKey, dayStart, weekStart, monthStart, addDays, wday, profileDays, target, dailyIds, planFor };
@@ -1108,6 +1166,7 @@ function vCommand() {
   <div class="row" style="gap:16px">${ring(r.week.done / r.week.target, 112, 10, `<b style="font:700 26px var(--hd)" class="num">${r.week.done}/${r.week.target}</b><div class="xs mut">sessions</div>`)}
   <div class="tiles" style="grid-template-columns:1fr;flex:1"><div class="tile">${ic("flame", "")}<b class="num" style="color:#fb923c">${r.streak}</b><span>day streak</span></div><div class="tile"><b class="num">${r.counters.wo}</b><span>total workouts</span></div></div></div>
  </section>
+ ${p.track === "elevation" || r.jumps.length ? dunkCard() : ""}
  <section class="card c5"><div class="ch">${ic("hex")}<h3>Hero attributes</h3><span class="sp"></span><a href="#hero" class="xs">Profile</a></div>${radar(r.attrs)}</section>
  <section class="card c7"><div class="ch">${ic("target")}<h3>Daily missions</h3><span class="sp"></span><a href="#missions" class="xs">All missions</a></div>${r.missions.daily.map(missionRow).join("")}
   <div class="ch" style="margin:14px 0 4px"><h3 style="font-size:15px">Weekly</h3></div>${r.missions.weekly.slice(0, 2).map(missionRow).join("")}</section>
@@ -1156,7 +1215,7 @@ function tplCard(t, custom) {
 function tPlans() {
  const rec = EN.recommend(ST, Date.now()), my = ST.ledger.tpls || [];
  return `<div class="grid"><section class="card hi c12"><div class="ch">${ic("bolt")}<h3>Recommended today</h3><span class="sp"></span><span class="tag b">Program week ${RES.program.week} of 12</span></div>${tplCard(rec.tpl)}</section>
- <section class="card c7"><div class="ch">${ic("list")}<h3>Hero Protocol program</h3></div><p class="xs mut" style="margin-bottom:6px">Full-body sessions that progress across three 4-week phases. Exercises swap automatically for your equipment and limitations.</p>${D.TEMPLATES.map(t => tplCard(t)).join("")}</section>
+ <section class="card c7"><div class="ch">${ic("list")}<h3>${esc(trackOf().n)} program</h3><span class="sp"></span><button class="btn sm ghost" data-act="track">Change</button></div><p class="xs mut" style="margin-bottom:6px">${esc(trackOf().d)} Sessions progress across three 4-week phases, and exercises swap automatically for your equipment and limitations.</p>${D.TRACK_TPL[ST.profile.track === "elevation" ? "elevation" : "hero"].map(id => tplCard(D.TEMPLATES.find(t => t.id === id))).join("")}</section>
  <section class="card c5"><div class="ch">${ic("grid")}<h3>My workouts</h3><span class="sp"></span><button class="btn sm" data-act="build">${ic("plus")}Build</button></div>
   ${my.length ? my.map(t => tplCard(t, 1)).join("") : `<div class="empty">${ic("grid")}<p>Build your own template from the library, or start a blank session.</p></div>`}
   <button class="btn ghost wide" style="margin-top:10px" data-act="blank">${ic("plus")}Start an empty workout</button></section></div>`;
@@ -1212,6 +1271,7 @@ function tStats() {
  <section class="card c6"><div class="ch">${ic("chart")}<h3>Workouts per week</h3></div><div class="cols">${weeks.map(w => `<div><span class="num">${w.n || ""}</span><i class="${w.n ? "" : "z"}" style="height:${(w.n / mx * 100).toFixed(0)}%"></i><span>${fdate(w.a, { month: "numeric", day: "numeric" })}</span></div>`).join("")}</div></section>
  <section class="card c6"><div class="ch">${ic("weight")}<h3>Weekly training volume</h3></div>${lineChart(weeks.map(w => ({ x: w.a, y: w.v })), v => fmt(v) + " lb", t => fdate(t))}</section>
  <section class="card c6"><div class="ch">${ic("hex")}<h3>Sets by muscle group · 30 days</h3></div>${D.GROUPS.map(g => `<div class="hrow"><span>${g}</span><div class="bar"><i style="width:${((g30[g] || 0) / gmx * 100).toFixed(0)}%"></i></div><span class="num" style="text-align:right">${g30[g] || 0}</span></div>`).join("")}</section>
+ ${RES.jumps.length ? `<section class="card c12"><div class="ch">${ic("arrow")}<h3>Approach vertical</h3><span class="sp"></span><button class="btn sm ghost" data-act="jumpLog">${ic("plus")}Log test</button></div>${lineChart(RES.jumps.filter(j => +j.av > 0).map(j => ({ x: j.t, y: +j.av })), v => v.toFixed(1) + " in", t => fdate(t))}</section>` : ""}
  <section class="card c6"><div class="ch">${ic("scale")}<h3>Body weight</h3></div>${lineChart(RES.weighs.map(w => ({ x: w.t, y: w.v })), v => v.toFixed(1) + " lb", t => fdate(t))}</section>
  <section class="card c12"><div class="ch">${ic("arrow")}<h3>Exercise progression</h3><span class="sp"></span>${opts.length ? `<select class="in" id="progsel" style="max-width:260px;min-height:40px" aria-label="Exercise">${opts.map(id => `<option value="${id}">${esc(D.EXI[id].n)}</option>`).join("")}</select>` : ""}</div><div id="progc">${opts.length ? progChart(opts[0]) : `<div class="empty sm">Log an exercise in two sessions to chart its progression.</div>`}</div></section></div>`;
 }
@@ -1329,10 +1389,10 @@ function vHero() {
   ${SUITS.map(s => { const ok = r.rank >= s.r, on = p.suit === s.id || (!p.suit && s.id === "vanguard"); return `<div class="suit ${ok ? "" : "lock"} ${on ? "on" : ""}"><div class="mini">${heroSVG(s)}</div><b>${esc(s.n)}</b><small>${ok ? "Unlocked" : "Rank: " + esc(D.RANKS[s.r][0])}</small><button class="btn sm ${on ? "gold" : "ghost"}" data-suit="${s.id}" ${ok ? "" : "disabled"}>${on ? "Equipped" : ok ? "Equip" : "Locked"}</button></div>`; }).join("")}</div></section>
  <section class="card c5"><div class="ch">${ic("gear")}<h3>Settings & data</h3></div>
   <button class="li" data-act="editProfile"><span class="sp t">Edit profile & training setup</span>${ic("chev")}</button>
+  <button class="li" data-act="track"><span class="sp"><span class="t">Program focus</span><div class="s">${esc(trackOf().n)}: ${esc(trackOf().d)}</div></span>${ic("chev")}</button>
   <button class="li" data-act="restartProg"><span class="sp"><span class="t">Restart program cycle</span><div class="s">Currently week ${r.program.week} of 12, cycle ${r.program.cycle}</div></span>${ic("chev")}</button>
   <button class="li" data-act="xpTable"><span class="sp t">XP economy & rules</span>${ic("chev")}</button>
   <button class="li" data-act="export"><span class="sp t">Export my data (JSON)</span>${ic("copy")}</button>
-  ${DEMO ? "" : `<button class="li" data-act="importData"><span class="sp"><span class="t">Import data</span><div class="s">Paste an export to move your progress here</div></span>${ic("arrow")}</button>`}
   ${DEMO ? `<button class="li" data-act="exitDemo"><span class="sp t">Exit demo account</span>${ic("x")}</button>` : `<button class="li" data-act="demo"><span class="sp"><span class="t">Explore demo account</span><div class="s">Sample data, nothing saved. Your data stays untouched.</div></span>${ic("chev")}</button>`}
   ${DEMO ? "" : `<button class="li" data-act="reset" style="color:var(--bad)"><span class="sp t">Reset all data</span>${ic("trash")}</button>`}</section></div>`;
 }
@@ -1363,6 +1423,7 @@ function onboarding(edit) {
    <h3 style="margin:14px 0 10px">Choose your specialization</h3><div class="pick">${D.CLASSES.map(c => `<button class="opt ${P.cls === c.id ? "on" : ""}" data-cls="${c.id}" style="--c:${c.col}"><span style="display:block;width:30px;height:30px;margin-bottom:6px">${emblem(c.id, c.col)}</span><b>${c.n}</b><span>${esc(c.tag)}. ${esc(c.d)}</span></button>`).join("")}</div><div class="err" id="clE"></div>
    ${edit ? "" : `<p class="sm" style="margin-top:16px"><button class="chip" data-act="demo">Explore a demo account first</button></p>`}`,
   () => `<h2>Your goals</h2><p class="mut sm" style="margin:6px 0 14px">Pick any that apply.</p><div class="row wrap">${goals.map(g => `<button class="chip ${P.goals.includes(g) ? "on" : ""}" data-goal="${g}" aria-pressed="${P.goals.includes(g)}">${g}</button>`).join("")}</div><div class="err" id="gE"></div>
+   <h2 style="margin-top:20px">Program focus</h2><div class="pick" style="margin-top:12px">${Object.entries(D.TRACKS).map(([id, t]) => `<button class="opt ${(P.track || "hero") === id ? "on" : ""}" data-track="${id}"><b>${t.n}</b><span>${esc(t.d)}</span></button>`).join("")}</div>
    <h2 style="margin-top:20px">Training experience</h2><div class="pick" style="margin-top:12px">${[["beginner", "Beginner", "Under 1 year"], ["intermediate", "Intermediate", "1–3 years"], ["advanced", "Advanced", "3+ years"]].map(([id, n, s]) => `<button class="opt ${P.exp === id ? "on" : ""}" data-exp="${id}"><b>${n}</b><span>${s}</span></button>`).join("")}</div><div class="err" id="xE"></div>`,
   () => `<h2>Training days</h2><p class="mut sm" style="margin:6px 0 14px">Pick 2–6 days. The other days are rest days, and they never break your streak. 3–4 days works best for most people.</p>
    <div class="row wrap">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => `<button class="chip ${P.days.includes(i) ? "on" : ""}" data-day="${i}" aria-pressed="${P.days.includes(i)}" style="min-width:62px;justify-content:center">${d}</button>`).join("")}</div><div class="err" id="dE"></div>
@@ -1395,6 +1456,7 @@ function onboarding(edit) {
   q("[data-cls]").forEach(b => b.onclick = () => { P.name = el.querySelector("#on").value; P.cls = b.dataset.cls; draw(); });
   q("[data-goal]").forEach(b => b.onclick = () => { tog(P.goals, b.dataset.goal); draw(); });
   q("[data-exp]").forEach(b => b.onclick = () => { P.exp = b.dataset.exp; draw(); });
+  q("[data-track]").forEach(b => b.onclick = () => { P.track = b.dataset.track; draw(); });
   q("[data-day]").forEach(b => b.onclick = () => { tog(P.days, +b.dataset.day); P.days.sort(); draw(); });
   q("[data-eq]").forEach(b => b.onclick = () => { tog(P.equip, b.dataset.eq); draw(); });
   q("[data-preset]").forEach(b => b.onclick = () => { P.equip = JSON.parse(b.dataset.preset); draw(); });
@@ -1415,6 +1477,56 @@ function onboarding(edit) {
   const f = el.querySelector("input,button.opt"); f && step && f.focus({ preventScroll: true });
  };
  draw();
+}
+
+/* ---------- Elevation: dunk tracker ---------- */
+const trackOf = () => D.TRACKS[ST.profile?.track] || D.TRACKS.hero;
+function dunkCard() {
+ const J = RES.jumps, c = RES.counters, last = [...J].reverse().find(j => +j.reach > 0), reach = last ? +last.reach : 0;
+ const bestSV = Math.max(0, ...J.map(j => +j.sv || 0)), touch = c.touch;
+ if (!J.length || !reach || !c.avMax) return `<section class="card c12 hi"><div class="ch">${ic("target")}<h3>Dunk tracker</h3></div>
+  <p style="margin-bottom:4px"><b>Set your baseline.</b> Measure your standing reach and approach vertical, and the tracker shows exactly how many inches stand between you and the rim.</p>
+  <p class="sm mut" style="margin-bottom:12px">Retest every 3–4 weeks, fresh, before training.</p><button class="btn" data-act="jumpLog">${ic("plus")}Log jump test</button></section>`;
+ const lo = reach, hi = Math.max(130, touch + 2), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
+ const toRim = Math.max(0, 120 - touch), toDunk = Math.max(0, 126 - touch);
+ const head = c.dunked ? "You've dunked." : touch >= 126 ? "Dunk height reached" : touch >= 120 ? toDunk.toFixed(1) + " in to dunk height" : toRim.toFixed(1) + " in to the rim";
+ return `<section class="card c12 hi"><div class="ch">${ic("target")}<h3>Dunk tracker</h3><span class="sp"></span><button class="btn sm" data-act="jumpLog">${ic("plus")}Log test</button></div>
+ <div class="row wrap" style="gap:18px;align-items:flex-end"><div><span class="lbl">Best touch height</span><div style="font:700 clamp(34px,8vw,48px) var(--hd);line-height:1" class="num">${touch.toFixed(1)}<span style="font-size:18px;color:var(--mut)"> in</span></div></div><div style="font:700 20px var(--hd);color:${touch >= 120 ? "var(--gold)" : "var(--blue)"}">${esc(head)}</div></div>
+ <div style="position:relative;height:46px;margin:18px 0 6px">
+  <div class="bar" style="position:absolute;left:0;right:0;top:16px;height:12px"><i style="width:${pos(touch)}%"></i></div>
+  <span style="position:absolute;left:${pos(120)}%;top:6px;bottom:0;width:2px;background:#F97316;transform:translateX(-1px)"></span><span class="xs" style="position:absolute;left:${pos(120)}%;top:-14px;transform:translateX(-50%);color:#FDBA74;white-space:nowrap">Rim 10 ft</span>
+  <span style="position:absolute;left:${pos(126)}%;top:6px;bottom:0;width:2px;background:var(--gold);transform:translateX(-1px)"></span><span class="xs" style="position:absolute;left:${pos(126)}%;bottom:-16px;transform:translateX(-50%);color:var(--gold);white-space:nowrap">Dunk +6 in</span>
+ </div>
+ <div class="tiles" style="margin-top:22px"><div class="tile"><b class="num">${c.avMax.toFixed(1)}</b><span>approach vertical (in)</span></div><div class="tile"><b class="num">${bestSV ? bestSV.toFixed(1) : "—"}</b><span>standing vertical (in)</span></div><div class="tile"><b class="num" style="color:${c.avGain > 0 ? "var(--ok)" : "inherit"}">+${c.avGain.toFixed(1)}</b><span>inches gained</span></div></div>
+ <p class="xs mut" style="margin-top:10px">Touch height = standing reach (${reach} in) + approach vertical. A dunk needs your hand about 6 in over the 120-in rim; big hands that palm the ball can need less. Next test due ${fdate(Math.max(Date.now(), J[J.length - 1].t + 21 * 864e5))}.</p></section>`;
+}
+function jumpSheet() {
+ const last = [...RES.jumps].reverse().find(j => +j.reach > 0);
+ sheet("Log jump test", `<p class="sm mut" style="margin-bottom:12px">Test fresh, after a warm-up and before training. Take the best of 3 attempts, with full rest between.</p>
+ <details style="margin-bottom:14px"><summary class="sm" style="cursor:pointer;color:var(--blue);min-height:40px;display:flex;align-items:center">How to measure</summary><ul class="sm mut" style="padding-left:18px;margin:6px 0;display:grid;gap:6px">
+ <li><b>Standing reach:</b> stand flat-footed beside a wall, reach one arm straight up and mark your fingertip height.</li>
+ <li><b>Standing vertical:</b> chalk or wet your fingertips, jump from a standstill and touch the wall as high as you can. Jump height = touch mark minus standing reach.</li>
+ <li><b>Approach vertical:</b> the same, with a 2–3 step run-up and a two-foot or one-foot takeoff. This is the jump that matters for dunking.</li>
+ <li>A jump-measuring app that times your flight is fine too. Just use the same method each time.</li></ul></details>
+ <form id="jf" novalidate>
+ <label class="f" for="jr">Standing reach (in)</label><input class="in num" id="jr" type="number" inputmode="decimal" step="0.5" value="${last ? esc(last.reach) : ""}" placeholder="e.g. 94"><div class="err" id="jrE"></div>
+ <div class="row" style="align-items:flex-start"><div class="sp"><label class="f" for="js">Standing vertical (in)</label><input class="in num" id="js" type="number" inputmode="decimal" step="0.5" placeholder="optional"><div class="err" id="jsE"></div></div>
+ <div class="sp"><label class="f" for="ja">Approach vertical (in)</label><input class="in num" id="ja" type="number" inputmode="decimal" step="0.5"><div class="err" id="jaE"></div></div></div>
+ <label class="row sm" style="min-height:44px;cursor:pointer"><input type="checkbox" id="jd" style="width:22px;height:22px;accent-color:#38BDF8"> I dunked a basketball in this session</label>
+ <button class="btn wide" style="margin-top:12px" type="submit">Save test</button></form>
+ <p class="xs mut" style="margin-top:10px">Stop jumping if your shins, knees or Achilles hurt. Pain isn't something to push through.</p>`, b => b.querySelector("#jf").onsubmit = e => {
+  e.preventDefault(); const v = id => b.querySelector(id).value.trim(), er = (id, m) => { b.querySelector(id).textContent = m; return !m; };
+  const reach = +v("#jr"), sv = v("#js") === "" ? 0 : +v("#js"), av = +v("#ja");
+  const ok = [er("#jrE", reach >= 60 && reach <= 115 ? "" : "Enter a reach between 60 and 115 inches."), er("#jsE", sv === 0 || (sv >= 2 && sv <= 50) ? "" : "Between 2 and 50 inches, or leave it blank."), er("#jaE", av >= 2 && av <= 55 ? "" : "Enter an approach vertical between 2 and 55 inches.")].every(Boolean);
+  if (!ok) return;
+  (ST.ledger.jumps = ST.ledger.jumps || []).push({ t: Date.now(), reach: Math.round(reach * 2) / 2, sv: Math.round(sv * 2) / 2, av: Math.round(av * 2) / 2, dunk: b.querySelector("#jd").checked });
+  closeSheet(); saveLedger(); recompute(); render(); toast({ icon: "arrow", k: "JUMP TEST LOGGED", t: (reach + av).toFixed(1) + " in touch height", s: av + " in approach vertical" });
+ });
+}
+function trackSheet() {
+ const cur = ST.profile.track || "hero";
+ sheet("Program focus", `<div class="pick" style="grid-template-columns:1fr">${Object.entries(D.TRACKS).map(([id, t]) => `<button class="opt ${cur === id ? "on" : ""}" data-tk="${id}"><b>${t.n}</b><span>${esc(t.d)}</span></button>`).join("")}</div>
+ <p class="xs mut" style="margin-top:10px">Switching keeps your XP, workouts and records. Your program week stays the same.</p>`, b => b.querySelectorAll("[data-tk]").forEach(x => x.onclick = async () => { ST.profile.track = x.dataset.tk; closeSheet(); await saveProfile(); recompute(true); render(); toast({ icon: "bolt", t: "Program: " + D.TRACKS[x.dataset.tk].n }); }));
 }
 
 /* ===== active workout ===== */
@@ -1538,7 +1650,7 @@ function resumePill() { $(".resume")?.remove(); if (RUN && RUN.mode === "live" &
 const AT = { sample: undefined, turns: [], busy: false, ctl: null, mode: "checking", pending: null };
 (async () => { try { AT.sample = window.claude?.use ? await window.claude.use("sample") : null; } catch (e) { AT.sample = null; } AT.mode = AT.sample ? "online" : "offline"; if (ROUTE === "atlas") atlasHead(); })();
 setTimeout(() => { if (AT.mode === "checking") { AT.mode = "offline"; if (ROUTE === "atlas") atlasHead(); } }, 12000);
-const QUICK = ["Analyze my progress", "Generate today's workout", "Review my weekly performance", "Show my weakest attributes", "Create a new mission", "Explain an exercise"];
+const QUICK = ["How do I dunk sooner?", "Analyze my progress", "Generate today's workout", "Review my weekly performance", "Show my weakest attributes", "Create a new mission", "Explain an exercise"];
 function vAtlas() {
  return topbar() + `<div class="card hi" style="margin-bottom:14px"><div class="row" style="gap:14px">${atlasCore()}<div class="sp"><h1 style="font-size:28px">ATLAS</h1><p class="mut sm">Adaptive Training &amp; Load Analysis System. It answers from your saved training data, and says so when there isn't enough.</p><div id="atHead" style="margin-top:6px"></div></div></div></div>
  <div class="row scroll" style="gap:8px;margin-bottom:14px">${QUICK.map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
@@ -1571,6 +1683,7 @@ function context() {
  const prs = Object.entries(r.prs).flatMap(([id, a]) => a.map(x => ({ ex: D.EXI[id].n, date: EN.dayKey(x.t), best: bestLabel(D.EXI[id], x) }))).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 10);
  return JSON.stringify({ today: EN.dayKey(Date.now()), hero: { name: p.name, specialization: (D.CLASSES.find(c => c.id === p.cls) || {}).n, goals: p.goals, experience: p.exp, trainingDays: (p.days || []).map(d => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d]), equipment: (p.equip || []).map(eqName), preferences: p.prefs, limitations: lim, otherNotes: p.limitNote || undefined, startWeightLb: p.startW, targetWeightLb: p.targetW, latestWeighIn: r.weighs.length ? r.weighs[r.weighs.length - 1].v : null, weighIns: r.weighs.slice(-6).map(w => [EN.dayKey(w.t), w.v]) },
   progress: { rank: r.rankName, xp: r.xp, nextRank: r.next ? r.next[0] : null, xpToNext: r.toNext, streakDays: r.streak, thisWeek: r.week, totalWorkouts: r.counters.wo, totalSets: r.counters.sets, totalVolumeLb: Math.round(r.counters.vol), personalRecords: r.counters.prs, achievements: Object.keys(r.ach).length + "/" + D.ACH.length },
+  jumpTraining: { program: (D.TRACKS[p.track] || D.TRACKS.hero).n, jumpTests: r.jumps.slice(-6).map(j => ({ date: EN.dayKey(j.t), standingReachIn: j.reach, standingVerticalIn: j.sv || undefined, approachVerticalIn: j.av, dunked: j.dunk || undefined })), bestTouchHeightIn: r.counters.touch || null, inchesToRim: r.counters.touch ? Math.max(0, 120 - r.counters.touch) : null, inchesToDunkHeight: r.counters.touch ? Math.max(0, 126 - r.counters.touch) : null, approachGainIn: r.counters.avGain },
   attributes: Object.fromEntries(D.ATTRS.map(([k, n]) => [n, r.attrs[k].lvl])), recentWorkouts: recent, recentRecords: prs,
   program: { week: r.program.week, phase: ["I", "II", "III"][r.program.phase], deload: r.program.deload, todayPlanned: rec.tpl.n, todayIsRestDay: rec.rest, todayExercises: rec.resolved.ex.filter(x => !x.wu).map(x => D.EXI[x.e].n + " " + x.sets + "x" + x.reps) },
   missions: [...r.missions.daily, ...r.missions.weekly].map(m => `${m.n}: ${m.have}/${m.need}${m.done ? " done" : ""}`) });
@@ -1582,6 +1695,7 @@ Rules:
 - Respect the hero's equipment, limitations and preferences. Never prescribe exercises that conflict with a listed limitation.
 - Never diagnose injuries or medical conditions. Never tell anyone to train through pain. If pain is mentioned: advise stopping that movement, offer a pain-free alternative, and recommend a qualified professional.
 - Recommend recovery when the data shows many consecutive hard days, a deload week, or the user reports fatigue, poor sleep or soreness.
+- Jump training: keep plyometric volume moderate and progressive, jumps fresh with full rest, soft landings. Shin, knee or Achilles pain means stop and swap to low-impact power work. A dunk needs touch height about 6 in over a 10-ft rim; losing excess body fat also raises a vertical.
 - No extreme diets or rapid weight-loss targets; 0.5–1% of bodyweight per week is the sensible range.
 - Reference concrete data (dates, sets, weights) when you analyze.`;
 async function ask(q) {
@@ -1690,17 +1804,13 @@ const ACTS = {
  startRec: () => RUN ? runOpen() : runStart(EN.recommend(ST, Date.now()).tpl),
  previewRec: () => previewTpl(EN.recommend(ST, Date.now()).tpl),
  build: () => builder(), blank: () => runStart(null),
+ jumpLog: () => jumpSheet(), track: () => trackSheet(),
  atlasBrief: () => { AT.pending = "Give me my daily briefing: training status, today's recommended workout, weekly progress, recent achievements, current rank and the next milestone to aim for."; location.hash = "atlas"; },
  genMission: () => { AT.pending = "Create a new mission"; location.hash = "atlas"; },
  logW: () => { const v = +$("#qw").value, er = $("#qwE"); if (!(v >= 80 && v <= 600)) { er.textContent = "Enter a weight between 80 and 600 lb."; return; } er.textContent = ""; (ST.ledger.weights = ST.ledger.weights || []).push({ t: Date.now(), v: Math.round(v * 10) / 10 }); saveLedger(); recompute(); render(); toast({ icon: "scale", t: "Weigh-in logged", s: v + " lb" }); },
  logS: () => { const v = Math.round(+$("#qs").value), er = $("#qsE"); if (!(v >= 0 && v <= 100000) || $("#qs").value === "") { er.textContent = "Enter a step count between 0 and 100,000."; return; } er.textContent = ""; (ST.ledger.steps = ST.ledger.steps || {})[EN.dayKey(Date.now())] = { n: v, t: Date.now() }; saveLedger(); recompute(); render(); toast({ icon: "pulse", t: "Steps logged", s: fmt(v) + " today" }); },
  editProfile: () => onboarding(true),
  restartProg: () => confirmSheet("Restart program cycle?", "Your program goes back to week 1, Phase I. Workouts, XP and achievements are kept.", "Restart", () => { ST.profile.progStart = Date.now(); saveProfile(); recompute(true); render(); }),
- importData: () => sheet("Import data", `<p class="sm mut" style="margin-bottom:10px">Paste the JSON from <b>Export my data</b>. This replaces the profile, workouts, XP and achievements on this device.</p><textarea class="in num" id="imT" style="min-height:200px;font-size:12px" aria-label="Exported data"></textarea><div class="err" id="imE"></div><button class="btn wide" style="margin-top:12px" id="imB">Import</button>`, b => b.querySelector("#imB").onclick = async () => {
-  let j; try { j = JSON.parse(b.querySelector("#imT").value); } catch (x) { b.querySelector("#imE").textContent = "That isn't valid export data."; return; }
-  if (!j || !j.profile || !Array.isArray(j.workouts)) { b.querySelector("#imE").textContent = "No profile or workouts found in that data."; return; }
-  const photo = ST.profile?.photo; ST = { profile: { ...j.profile, photo: j.profile.photo || photo || null }, ledger: { ...(j.ledger || {}), seen: null, active: undefined }, workouts: j.workouts.filter(w => w && w.id) };
-  RUN = null; closeSheet(); await pushAll(); recompute(true); location.hash = "command"; ROUTE = "command"; render(); toast({ icon: "check", t: "Data imported", s: ST.workouts.length + " workouts restored" }); }),
  xpTable, export: () => { const txt = JSON.stringify({ exported: new Date().toISOString(), profile: { ...ST.profile, photo: undefined }, ledger: { ...ST.ledger, seen: undefined, active: undefined }, workouts: ST.workouts }, null, 1);
   sheet("Export data", `<p class="sm mut" style="margin-bottom:10px">${ST.workouts.length} workouts. Copy the JSON and keep it somewhere safe.</p><textarea class="in num" readonly style="min-height:220px;font-size:12px" id="exT">${esc(txt)}</textarea><button class="btn wide" style="margin-top:12px" id="exC">${ic("copy")}Copy</button>`, b => b.querySelector("#exC").onclick = async () => { try { await navigator.clipboard.writeText(txt); toast({ icon: "check", t: "Copied" }); } catch (x) { const a = b.querySelector("#exT"); a.focus(); a.select(); toast({ icon: "info", t: "Press copy on your keyboard", s: "Clipboard access was blocked." }); } }); },
  demo: startDemo, exitDemo: () => { DEMO = false; ST = SAVED; SAVED = null; RUN = ST.ledger.active || null; recompute(true); location.hash = "command"; render(); },
