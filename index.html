@@ -421,30 +421,6 @@ const LIMITS = [["lowerleg","Shins / lower legs (avoid impact)","imp"],["knee","
 const T = (id, n, type, mins, sub, ex) => ({ id, n, type, mins, sub, ex, builtin: 1 });
 const X = (e, p, rest, wu) => ({ e, p, rest: rest || 0, wu: wu ? 1 : 0 });
 const TEMPLATES = [
- T("power","Power & Strength","training",[60,65,65],"Explosive jumps, then heavy compound lifts",[
-  X("wgs",[[1,"5"],[1,"5"],[1,"5"]],0,1),X("glute_bridge",[[1,"12"],[1,"12"],[1,"12"]],0,1),X("band_pull",[[1,"15"],[1,"15"],[1,"15"]],0,1),
-  X("box_jump",[[3,"4"],[4,"4"],[5,"3"]],90),X("mb_chest",[[3,"5"],[3,"5"],[4,"5"]],60),
-  X("tb_dl",[[3,"8"],[4,"5"],[5,"3"]],150),X("pullup",[[3,"6–8"],[4,"5–8"],[4,"4–6"]],120),
-  X("bench_bb",[[3,"8"],[4,"6"],[5,"4"]],120),X("bss",[[3,"8"],[3,"8"],[3,"6"]],90),
-  X("pallof",[[3,"10"],[3,"10"],[3,"12"]],45),X("farmer",[[3,"40"],[3,"40"],[4,"40"]],60),X("couch",[[1,"45"],[1,"45"],[1,"45"]],0)]),
- T("armor","Hypertrophy Armor","training",[65,70,70],"Upper-body bias for chest, shoulders, back and arms",[
-  X("band_disloc",[[1,"12"],[1,"12"],[1,"12"]],0,1),X("pushup",[[1,"10"],[1,"10"],[1,"10"]],0,1),
-  X("incline_db",[[3,"10–12"],[4,"8–10"],[4,"6–8"]],90),X("row_cs",[[3,"10–12"],[4,"8–12"],[4,"8–10"]],90),
-  X("db_ohp",[[3,"10"],[3,"8–10"],[3,"6–8"]],90),X("lat_pd",[[3,"12"],[3,"10"],[3,"8–10"]],90),
-  X("rdl",[[3,"10"],[3,"8"],[3,"6–8"]],120),X("leg_press",[[3,"12"],[3,"10"],[3,"8–10"]],90),
-  X("cable_lat",[[3,"15"],[3,"12–15"],[4,"12–15"]],45),X("face_pull",[[3,"15"],[3,"15"],[3,"15"]],45),
-  X("ez_curl",[[3,"12"],[3,"10"],[3,"8–10"]],60),X("pushdown",[[3,"12"],[3,"10"],[3,"8–10"]],60)]),
- T("hybrid","Athletic Hybrid","training",[65,70,70],"Power, strength and muscle in one session",[
-  X("cossack",[[1,"6"],[1,"6"],[1,"6"]],0,1),X("wgs",[[1,"5"],[1,"5"],[1,"5"]],0,1),
-  X("kb_swing",[[4,"10"],[4,"10"],[5,"8"]],60),X("mb_rot",[[3,"5"],[3,"5"],[4,"5"]],45),X("broad_jump",[[0,""],[3,"3"],[4,"3"]],75),
-  X("front_squat",[[3,"8"],[4,"6"],[4,"4–5"]],150),X("row_1a",[[3,"10"],[3,"10"],[3,"8"]],60),
-  X("landmine_press",[[3,"10"],[3,"8"],[3,"6–8"]],60),X("nordic",[[3,"4"],[3,"5"],[3,"6"]],90),X("dip",[[3,"8–10"],[3,"8–12"],[3,"6–8"]],90),
-  X("sled",[[6,"20"],[8,"20"],[8,"20"]],60),X("hkr",[[3,"12"],[3,"12"],[3,"15"]],45)]),
- T("speed","Speed & Agility","training",[40,45,45],"First step, change of direction, lower-leg armor",[
-  X("ankle_rock",[[1,"10"],[1,"10"],[1,"10"]],0,1),X("hip_9090",[[1,"8"],[1,"8"],[1,"8"]],0,1),
-  X("lat_bound",[[3,"4"],[4,"4"],[4,"5"]],60),X("shuttle",[[4,"1"],[5,"1"],[6,"1"]],90),X("hill_sprint",[[6,"1"],[6,"1"],[8,"1"]],90),
-  X("tib_raise",[[2,"15"],[2,"20"],[3,"20"]],45),X("calf_sl",[[3,"12"],[3,"15"],[3,"15"]],45),
-  X("dead_bug",[[3,"10"],[3,"10"],[3,"12"]],30),X("side_plank",[[3,"30"],[3,"40"],[3,"45"]],30)]),
  T("engine","Engine Builder","conditioning",[50,55,60],"Zone 2 aerobic base plus a mobility flow",[
   X("bike_z2",[[1,"35"],[1,"40"],[1,"45"]],0),X("hip_9090",[[2,"8"],[2,"8"],[2,"8"]],0),X("open_book",[[2,"8"],[2,"8"],[2,"8"]],0),
   X("ankle_rock",[[2,"10"],[2,"10"],[2,"10"]],0),X("dead_hang",[[2,"30"],[2,"40"],[2,"45"]],60)]),
@@ -454,33 +430,32 @@ const TEMPLATES = [
   X("walk",[[1,"30"],[1,"30"],[1,"30"]],0),X("foam_roll",[[1,"10"],[1,"10"],[1,"10"]],0),X("hip_9090",[[2,"8"],[2,"8"],[2,"8"]],0),X("open_book",[[2,"8"],[2,"8"],[2,"8"]],0)])];
 // Elevation track: jump & dunk focus with physique work. Jump days are spaced apart and impact work stays low-volume.
 TEMPLATES.push(
- T("launch","Launch Day","training",[65,70,70],"Approach jumps and depth work, then heavy squats",[
+ T("launch","Launch Day","training",[70,75,75],"Full body: approach jumps and depth work, heavy squats, then push and pull",[
   X("ankle_rock",[[1,"10"],[1,"10"],[1,"10"]],0,1),X("glute_bridge",[[1,"12"],[1,"12"],[1,"12"]],0,1),X("pogo",[[2,"10"],[2,"12"],[2,"15"]],45,1),
   X("approach_jump",[[4,"3"],[5,"3"],[6,"2"]],75),X("depth_drop",[[3,"3"],[0,""],[0,""]],60),X("depth_jump",[[0,""],[3,"3"],[4,"3"]],90),X("tb_jump",[[3,"4"],[4,"3"],[4,"3"]],90),
-  X("back_squat",[[3,"6"],[4,"5"],[5,"3"]],180),X("rdl",[[3,"8"],[3,"6"],[3,"6"]],120),X("pullup",[[3,"6–8"],[4,"6"],[4,"5"]],120),
+  X("back_squat",[[3,"6"],[4,"5"],[5,"3"]],180),X("rdl",[[3,"8"],[3,"6"],[3,"6"]],120),X("pullup",[[3,"6–8"],[4,"6"],[4,"5"]],120),X("incline_db",[[3,"10"],[3,"8–10"],[3,"8"]],90),
   X("spanish_squat",[[3,"30"],[3,"40"],[3,"45"]],60),X("tib_raise",[[2,"15"],[2,"20"],[3,"20"]],45)]),
- T("physique","Physique Sculpt","training",[60,65,65],"Chest, shoulders, back and arms for the chiseled look. No impact.",[
+ T("physique","Physique Sculpt","training",[65,70,70],"Full body: chest, shoulders, back and arms for the chiseled look, plus glutes. No impact.",[
   X("band_disloc",[[1,"12"],[1,"12"],[1,"12"]],0,1),X("pushup",[[1,"10"],[1,"10"],[1,"10"]],0,1),
   X("incline_db",[[3,"10–12"],[4,"8–10"],[4,"6–8"]],90),X("lat_pd",[[3,"10–12"],[4,"8–10"],[4,"8"]],90),
   X("db_ohp",[[3,"10"],[3,"8–10"],[3,"6–8"]],90),X("row_cs",[[3,"10–12"],[3,"10"],[4,"8–10"]],90),
   X("cable_lat",[[3,"15"],[4,"12–15"],[4,"12–15"]],45),X("dip",[[3,"8–12"],[3,"8–12"],[3,"6–10"]],90),
-  X("ez_curl",[[3,"12"],[3,"10"],[3,"8–10"]],60),X("pushdown",[[3,"12"],[3,"10"],[3,"8–10"]],60),X("hkr",[[3,"12"],[3,"12"],[3,"15"]],45)]),
- T("elevation","Elevation Strength","training",[65,70,70],"Single-leg power, a sprint primer and a heavy pull for jumpers",[
+  X("hip_thrust",[[3,"10"],[3,"8–10"],[3,"8"]],90),X("ez_curl",[[3,"12"],[3,"10"],[3,"8–10"]],60),X("pushdown",[[3,"12"],[3,"10"],[3,"8–10"]],60),X("hkr",[[3,"12"],[3,"12"],[3,"15"]],45)]),
+ T("elevation","Elevation Strength","training",[65,70,70],"Full body: sprints, single-leg jumps, cleans, then bench and rows",[
   X("wgs",[[1,"5"],[1,"5"],[1,"5"]],0,1),X("ankle_rock",[[1,"10"],[1,"10"],[1,"10"]],0,1),
   X("accel_sprint",[[4,"1"],[5,"1"],[6,"1"]],90),X("sl_box",[[3,"3"],[3,"3"],[4,"3"]],60),X("lat_bound",[[3,"4"],[3,"4"],[4,"4"]],60),
   X("hang_clean",[[3,"3"],[4,"3"],[5,"2"]],150),X("bss",[[3,"8"],[3,"6"],[4,"5"]],120),X("nordic",[[3,"4"],[3,"5"],[3,"6"]],90),
   X("bench_bb",[[3,"8"],[4,"6"],[4,"5"]],150),X("row_1a",[[3,"10"],[3,"8"],[3,"8"]],60),X("calf_sl",[[3,"12"],[3,"15"],[3,"15"]],45)]),
- T("sculpt","Sculpt & Core","training",[50,55,55],"Shoulders, arms and abs, plus lower-leg armor. No impact.",[
+ T("sculpt","Sculpt & Core","training",[60,65,65],"Full body: shoulders, arms and abs, light hamstrings and lower-leg armor. No impact.",[
   X("band_pull",[[1,"15"],[1,"15"],[1,"15"]],0,1),
-  X("chinup",[[3,"6–10"],[4,"6–10"],[4,"6–8"]],90),X("landmine_press",[[3,"10"],[3,"8"],[3,"8"]],60),
+  X("chinup",[[3,"6–10"],[4,"6–10"],[4,"6–8"]],90),X("landmine_press",[[3,"10"],[3,"8"],[3,"8"]],60),X("rdl",[[3,"10"],[3,"10"],[3,"8–10"]],90),
   X("lat_raise",[[3,"15"],[4,"12–15"],[4,"12–15"]],45),X("rear_fly",[[3,"15"],[3,"15"],[3,"12–15"]],45),
   X("hammer_curl",[[3,"12"],[3,"10"],[3,"10"]],60),X("oh_ext",[[3,"12"],[3,"10"],[3,"10"]],60),
   X("ab_wheel",[[3,"8"],[3,"10"],[3,"12"]],60),X("side_plank",[[3,"30"],[3,"40"],[3,"45"]],30),
   X("tib_raise",[[2,"15"],[2,"20"],[3,"20"]],45),X("calf_sl",[[3,"12"],[3,"15"],[3,"15"]],45)]));
-const ROTATION = ["power","armor","hybrid","speed","burn","engine"];
-const TRACKS = { hero: { n: "Hero Protocol", d: "Balanced athlete: strength, power, speed and muscle.", plan: ["power","armor","hybrid","speed","burn","engine"] },
- elevation: { n: "Elevation", d: "Jump higher and dunk, with physique work for a chiseled look.", plan: ["launch","physique","elevation","sculpt","burn","engine"] } };
-const TRACK_TPL = { hero: ["power","armor","hybrid","speed","engine","burn","recover"], elevation: ["launch","physique","elevation","sculpt","engine","burn","recover"] };
+// One program: jump-focused, full body every training day.
+const PLAN = ["launch","physique","elevation","sculpt","burn","engine"];
+const PROGRAM_TPL = ["launch","physique","elevation","sculpt","engine","burn","recover"];
 
 // Hero classes (specializations)
 const CLASSES = [
@@ -609,7 +584,7 @@ const NEMESES = [
  {n:"The Plateau",t:"The Iron Wall",q:"Everyone stops here.",col:"#F59E0B",hs:.6},
  {n:"Dreadnought",t:"Lord of Doubt",q:"You will never belong in that body.",col:"#EF4444",hs:1.35}];
 
-G.HP_DATA = { TRACKS, TRACK_TPL, EX, EXI, GROUPS, EQUIP, LIMITS, TEMPLATES, ROTATION, CLASSES, ATTRS, RANKS, CONFIG, ACH, DAILY, WEEKLY, MONTHLY, EVENTS, NEMESES };
+G.HP_DATA = { PLAN, PROGRAM_TPL, EX, EXI, GROUPS, EQUIP, LIMITS, TEMPLATES, CLASSES, ATTRS, RANKS, CONFIG, ACH, DAILY, WEEKLY, MONTHLY, EVENTS, NEMESES };
 })(globalThis);
 
 /* ===== HERO PROTOCOL — progression engine (pure functions, no DOM) =====
@@ -675,7 +650,7 @@ function program(p, now) {
  return { week: w, cycle: Math.floor(wk / 12) + 1, phase, deload: w === 4 || w === 8, finale: w === 12,
   phaseStart: addDays(start, (Math.floor(wk / 12) * 12 + phase * 4) * 7), start };
 }
-function planFor(p) { const n = profileDays(p).length, T = D.TRACKS[p && p.track] || D.TRACKS.hero; return T.plan.slice(0, Math.max(3, n)); }
+function planFor(p) { const n = profileDays(p).length; return D.PLAN.slice(0, Math.max(3, n)); }
 function recommend(state, now) {
  const p = state.profile || {}, days = profileDays(p), wd = wday(now), prog = program(p, now);
  const slot = days.indexOf(wd), plan = planFor(p);
@@ -693,7 +668,7 @@ function dailyIds(p, t) {
  return r.rest ? ["d_recov", "d_steps"] : ["d_train", new Date(t).getDate() % 2 ? "d_sets" : "d_log"];
 }
 function weeklyIds(p) { return ["w3", profileDays(p).length >= 4 ? "w4" : "wsets", "wpr", "wattr"]; }
-function monthlyIds(p) { return ["m12", profileDays(p).length >= 5 ? "m20" : null, p && p.track === "elevation" ? "mjump" : "mstr", "mcond", "mcons"].filter(Boolean); }
+function monthlyIds(p) { return ["m12", profileDays(p).length >= 5 ? "m20" : null, "mjump", "mcond", "mcons"].filter(Boolean); }
 
 /* Summarise one saved workout. */
 function digest(w) {
@@ -1166,7 +1141,7 @@ function vCommand() {
   <div class="row" style="gap:16px">${ring(r.week.done / r.week.target, 112, 10, `<b style="font:700 26px var(--hd)" class="num">${r.week.done}/${r.week.target}</b><div class="xs mut">sessions</div>`)}
   <div class="tiles" style="grid-template-columns:1fr;flex:1"><div class="tile">${ic("flame", "")}<b class="num" style="color:#fb923c">${r.streak}</b><span>day streak</span></div><div class="tile"><b class="num">${r.counters.wo}</b><span>total workouts</span></div></div></div>
  </section>
- ${p.track === "elevation" || r.jumps.length ? dunkCard() : ""}
+ ${dunkCard()}
  <section class="card c5"><div class="ch">${ic("hex")}<h3>Hero attributes</h3><span class="sp"></span><a href="#hero" class="xs">Profile</a></div>${radar(r.attrs)}</section>
  <section class="card c7"><div class="ch">${ic("target")}<h3>Daily missions</h3><span class="sp"></span><a href="#missions" class="xs">All missions</a></div>${r.missions.daily.map(missionRow).join("")}
   <div class="ch" style="margin:14px 0 4px"><h3 style="font-size:15px">Weekly</h3></div>${r.missions.weekly.slice(0, 2).map(missionRow).join("")}</section>
@@ -1215,7 +1190,7 @@ function tplCard(t, custom) {
 function tPlans() {
  const rec = EN.recommend(ST, Date.now()), my = ST.ledger.tpls || [];
  return `<div class="grid"><section class="card hi c12"><div class="ch">${ic("bolt")}<h3>Recommended today</h3><span class="sp"></span><span class="tag b">Program week ${RES.program.week} of 12</span></div>${tplCard(rec.tpl)}</section>
- <section class="card c7"><div class="ch">${ic("list")}<h3>${esc(trackOf().n)} program</h3><span class="sp"></span><button class="btn sm ghost" data-act="track">Change</button></div><p class="xs mut" style="margin-bottom:6px">${esc(trackOf().d)} Sessions progress across three 4-week phases, and exercises swap automatically for your equipment and limitations.</p>${D.TRACK_TPL[ST.profile.track === "elevation" ? "elevation" : "hero"].map(id => tplCard(D.TEMPLATES.find(t => t.id === id))).join("")}</section>
+ <section class="card c7"><div class="ch">${ic("list")}<h3>Elevation program</h3></div><p class="xs mut" style="margin-bottom:6px">Full body every training day, built to jump higher and dunk while sculpting a lean, athletic build. Sessions progress across three 4-week phases, and exercises swap automatically for your equipment and limitations.</p>${D.PROGRAM_TPL.map(id => tplCard(D.TEMPLATES.find(t => t.id === id))).join("")}</section>
  <section class="card c5"><div class="ch">${ic("grid")}<h3>My workouts</h3><span class="sp"></span><button class="btn sm" data-act="build">${ic("plus")}Build</button></div>
   ${my.length ? my.map(t => tplCard(t, 1)).join("") : `<div class="empty">${ic("grid")}<p>Build your own template from the library, or start a blank session.</p></div>`}
   <button class="btn ghost wide" style="margin-top:10px" data-act="blank">${ic("plus")}Start an empty workout</button></section></div>`;
@@ -1389,7 +1364,6 @@ function vHero() {
   ${SUITS.map(s => { const ok = r.rank >= s.r, on = p.suit === s.id || (!p.suit && s.id === "vanguard"); return `<div class="suit ${ok ? "" : "lock"} ${on ? "on" : ""}"><div class="mini">${heroSVG(s)}</div><b>${esc(s.n)}</b><small>${ok ? "Unlocked" : "Rank: " + esc(D.RANKS[s.r][0])}</small><button class="btn sm ${on ? "gold" : "ghost"}" data-suit="${s.id}" ${ok ? "" : "disabled"}>${on ? "Equipped" : ok ? "Equip" : "Locked"}</button></div>`; }).join("")}</div></section>
  <section class="card c5"><div class="ch">${ic("gear")}<h3>Settings & data</h3></div>
   <button class="li" data-act="editProfile"><span class="sp t">Edit profile & training setup</span>${ic("chev")}</button>
-  <button class="li" data-act="track"><span class="sp"><span class="t">Program focus</span><div class="s">${esc(trackOf().n)}: ${esc(trackOf().d)}</div></span>${ic("chev")}</button>
   <button class="li" data-act="restartProg"><span class="sp"><span class="t">Restart program cycle</span><div class="s">Currently week ${r.program.week} of 12, cycle ${r.program.cycle}</div></span>${ic("chev")}</button>
   <button class="li" data-act="xpTable"><span class="sp t">XP economy & rules</span>${ic("chev")}</button>
   <button class="li" data-act="export"><span class="sp t">Export my data (JSON)</span>${ic("copy")}</button>
@@ -1423,7 +1397,6 @@ function onboarding(edit) {
    <h3 style="margin:14px 0 10px">Choose your specialization</h3><div class="pick">${D.CLASSES.map(c => `<button class="opt ${P.cls === c.id ? "on" : ""}" data-cls="${c.id}" style="--c:${c.col}"><span style="display:block;width:30px;height:30px;margin-bottom:6px">${emblem(c.id, c.col)}</span><b>${c.n}</b><span>${esc(c.tag)}. ${esc(c.d)}</span></button>`).join("")}</div><div class="err" id="clE"></div>
    ${edit ? "" : `<p class="sm" style="margin-top:16px"><button class="chip" data-act="demo">Explore a demo account first</button></p>`}`,
   () => `<h2>Your goals</h2><p class="mut sm" style="margin:6px 0 14px">Pick any that apply.</p><div class="row wrap">${goals.map(g => `<button class="chip ${P.goals.includes(g) ? "on" : ""}" data-goal="${g}" aria-pressed="${P.goals.includes(g)}">${g}</button>`).join("")}</div><div class="err" id="gE"></div>
-   <h2 style="margin-top:20px">Program focus</h2><div class="pick" style="margin-top:12px">${Object.entries(D.TRACKS).map(([id, t]) => `<button class="opt ${(P.track || "hero") === id ? "on" : ""}" data-track="${id}"><b>${t.n}</b><span>${esc(t.d)}</span></button>`).join("")}</div>
    <h2 style="margin-top:20px">Training experience</h2><div class="pick" style="margin-top:12px">${[["beginner", "Beginner", "Under 1 year"], ["intermediate", "Intermediate", "1–3 years"], ["advanced", "Advanced", "3+ years"]].map(([id, n, s]) => `<button class="opt ${P.exp === id ? "on" : ""}" data-exp="${id}"><b>${n}</b><span>${s}</span></button>`).join("")}</div><div class="err" id="xE"></div>`,
   () => `<h2>Training days</h2><p class="mut sm" style="margin:6px 0 14px">Pick 2–6 days. The other days are rest days, and they never break your streak. 3–4 days works best for most people.</p>
    <div class="row wrap">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => `<button class="chip ${P.days.includes(i) ? "on" : ""}" data-day="${i}" aria-pressed="${P.days.includes(i)}" style="min-width:62px;justify-content:center">${d}</button>`).join("")}</div><div class="err" id="dE"></div>
@@ -1456,7 +1429,6 @@ function onboarding(edit) {
   q("[data-cls]").forEach(b => b.onclick = () => { P.name = el.querySelector("#on").value; P.cls = b.dataset.cls; draw(); });
   q("[data-goal]").forEach(b => b.onclick = () => { tog(P.goals, b.dataset.goal); draw(); });
   q("[data-exp]").forEach(b => b.onclick = () => { P.exp = b.dataset.exp; draw(); });
-  q("[data-track]").forEach(b => b.onclick = () => { P.track = b.dataset.track; draw(); });
   q("[data-day]").forEach(b => b.onclick = () => { tog(P.days, +b.dataset.day); P.days.sort(); draw(); });
   q("[data-eq]").forEach(b => b.onclick = () => { tog(P.equip, b.dataset.eq); draw(); });
   q("[data-preset]").forEach(b => b.onclick = () => { P.equip = JSON.parse(b.dataset.preset); draw(); });
@@ -1480,7 +1452,6 @@ function onboarding(edit) {
 }
 
 /* ---------- Elevation: dunk tracker ---------- */
-const trackOf = () => D.TRACKS[ST.profile?.track] || D.TRACKS.hero;
 function dunkCard() {
  const J = RES.jumps, c = RES.counters, last = [...J].reverse().find(j => +j.reach > 0), reach = last ? +last.reach : 0;
  const bestSV = Math.max(0, ...J.map(j => +j.sv || 0)), touch = c.touch;
@@ -1522,11 +1493,6 @@ function jumpSheet() {
   (ST.ledger.jumps = ST.ledger.jumps || []).push({ t: Date.now(), reach: Math.round(reach * 2) / 2, sv: Math.round(sv * 2) / 2, av: Math.round(av * 2) / 2, dunk: b.querySelector("#jd").checked });
   closeSheet(); saveLedger(); recompute(); render(); toast({ icon: "arrow", k: "JUMP TEST LOGGED", t: (reach + av).toFixed(1) + " in touch height", s: av + " in approach vertical" });
  });
-}
-function trackSheet() {
- const cur = ST.profile.track || "hero";
- sheet("Program focus", `<div class="pick" style="grid-template-columns:1fr">${Object.entries(D.TRACKS).map(([id, t]) => `<button class="opt ${cur === id ? "on" : ""}" data-tk="${id}"><b>${t.n}</b><span>${esc(t.d)}</span></button>`).join("")}</div>
- <p class="xs mut" style="margin-top:10px">Switching keeps your XP, workouts and records. Your program week stays the same.</p>`, b => b.querySelectorAll("[data-tk]").forEach(x => x.onclick = async () => { ST.profile.track = x.dataset.tk; closeSheet(); await saveProfile(); recompute(true); render(); toast({ icon: "bolt", t: "Program: " + D.TRACKS[x.dataset.tk].n }); }));
 }
 
 /* ===== active workout ===== */
@@ -1683,7 +1649,7 @@ function context() {
  const prs = Object.entries(r.prs).flatMap(([id, a]) => a.map(x => ({ ex: D.EXI[id].n, date: EN.dayKey(x.t), best: bestLabel(D.EXI[id], x) }))).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 10);
  return JSON.stringify({ today: EN.dayKey(Date.now()), hero: { name: p.name, specialization: (D.CLASSES.find(c => c.id === p.cls) || {}).n, goals: p.goals, experience: p.exp, trainingDays: (p.days || []).map(d => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d]), equipment: (p.equip || []).map(eqName), preferences: p.prefs, limitations: lim, otherNotes: p.limitNote || undefined, startWeightLb: p.startW, targetWeightLb: p.targetW, latestWeighIn: r.weighs.length ? r.weighs[r.weighs.length - 1].v : null, weighIns: r.weighs.slice(-6).map(w => [EN.dayKey(w.t), w.v]) },
   progress: { rank: r.rankName, xp: r.xp, nextRank: r.next ? r.next[0] : null, xpToNext: r.toNext, streakDays: r.streak, thisWeek: r.week, totalWorkouts: r.counters.wo, totalSets: r.counters.sets, totalVolumeLb: Math.round(r.counters.vol), personalRecords: r.counters.prs, achievements: Object.keys(r.ach).length + "/" + D.ACH.length },
-  jumpTraining: { program: (D.TRACKS[p.track] || D.TRACKS.hero).n, jumpTests: r.jumps.slice(-6).map(j => ({ date: EN.dayKey(j.t), standingReachIn: j.reach, standingVerticalIn: j.sv || undefined, approachVerticalIn: j.av, dunked: j.dunk || undefined })), bestTouchHeightIn: r.counters.touch || null, inchesToRim: r.counters.touch ? Math.max(0, 120 - r.counters.touch) : null, inchesToDunkHeight: r.counters.touch ? Math.max(0, 126 - r.counters.touch) : null, approachGainIn: r.counters.avGain },
+  jumpTraining: { program: "Elevation (jump-focused, full body)", jumpTests: r.jumps.slice(-6).map(j => ({ date: EN.dayKey(j.t), standingReachIn: j.reach, standingVerticalIn: j.sv || undefined, approachVerticalIn: j.av, dunked: j.dunk || undefined })), bestTouchHeightIn: r.counters.touch || null, inchesToRim: r.counters.touch ? Math.max(0, 120 - r.counters.touch) : null, inchesToDunkHeight: r.counters.touch ? Math.max(0, 126 - r.counters.touch) : null, approachGainIn: r.counters.avGain },
   attributes: Object.fromEntries(D.ATTRS.map(([k, n]) => [n, r.attrs[k].lvl])), recentWorkouts: recent, recentRecords: prs,
   program: { week: r.program.week, phase: ["I", "II", "III"][r.program.phase], deload: r.program.deload, todayPlanned: rec.tpl.n, todayIsRestDay: rec.rest, todayExercises: rec.resolved.ex.filter(x => !x.wu).map(x => D.EXI[x.e].n + " " + x.sets + "x" + x.reps) },
   missions: [...r.missions.daily, ...r.missions.weekly].map(m => `${m.n}: ${m.have}/${m.need}${m.done ? " done" : ""}`) });
@@ -1804,7 +1770,7 @@ const ACTS = {
  startRec: () => RUN ? runOpen() : runStart(EN.recommend(ST, Date.now()).tpl),
  previewRec: () => previewTpl(EN.recommend(ST, Date.now()).tpl),
  build: () => builder(), blank: () => runStart(null),
- jumpLog: () => jumpSheet(), track: () => trackSheet(),
+ jumpLog: () => jumpSheet(),
  atlasBrief: () => { AT.pending = "Give me my daily briefing: training status, today's recommended workout, weekly progress, recent achievements, current rank and the next milestone to aim for."; location.hash = "atlas"; },
  genMission: () => { AT.pending = "Create a new mission"; location.hash = "atlas"; },
  logW: () => { const v = +$("#qw").value, er = $("#qwE"); if (!(v >= 80 && v <= 600)) { er.textContent = "Enter a weight between 80 and 600 lb."; return; } er.textContent = ""; (ST.ledger.weights = ST.ledger.weights || []).push({ t: Date.now(), v: Math.round(v * 10) / 10 }); saveLedger(); recompute(); render(); toast({ icon: "scale", t: "Weigh-in logged", s: v + " lb" }); },

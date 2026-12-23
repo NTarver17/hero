@@ -5,9 +5,9 @@ A gamified training app: full-body and jump-focused programs, a live workout tra
 ## Features
 
 - **Command Center:** today's workout, weekly sessions, streak, hero attributes, nemesis, recent achievements, quick weigh-in and step logging.
-- **Two programs:** *Hero Protocol* (balanced athlete) and *Elevation* (vertical jump and dunking, plus physique work). Both run 12-week cycles in three phases and swap exercises for your equipment and limitations.
+- **Elevation program:** full body every training day, built to jump higher and dunk while building a lean, athletic physique. Jump work is on two days, spaced apart; the other days are no-impact. It runs 12-week cycles in three phases and swaps exercises for your equipment and limitations.
 - **Workout tracker:** big set controls, last session's numbers, auto rest timer, notes, and saves after every set.
-- **Exercise library:** about 90 exercises with instructions, plus a workout builder.
+- **Exercise library:** about 80 exercises with instructions, plus a workout builder.
 - **Records and stats:** personal records found automatically, plus charts for weekly workouts, volume, muscle groups, body weight and approach vertical.
 - **Dunk tracker:** log standing reach and vertical jump, and see how many inches you are from the rim and from dunk height.
 - **Progression:** 10 ranks, 59 achievements in 5 rarity tiers, and daily, weekly, monthly and special missions. Every reward pays out once.
